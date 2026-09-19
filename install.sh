@@ -155,9 +155,13 @@ else
   echo "   Add a [VERSION_${ODOO_VERSION}] block to config/oca_repos.conf to enable this feature."
 fi
 
+read -r -p "¿Clonar repositorios adicionales de custom_addons.txt? (s/N) [N]: " INSTALL_CUSTOM_ADDONS
+INSTALL_CUSTOM_ADDONS="${INSTALL_CUSTOM_ADDONS:-N}"
+
 export ODOO_VERSION
 export GITHUB_TOKEN
 export ODOO_EXTRA_MODULES
+export INSTALL_CUSTOM_ADDONS
 export ALLOW_ODOO_PORT
 export REPO_ROOT
 export OCA_ADDON_PATHS    # Used by 07_odoo_config.sh → {{OCA_ADDON_PATHS}} in template
@@ -211,7 +215,12 @@ run_step "install/06_python_dependencies.sh"   "Installing Python dependencies" 
 run_step "install/07_odoo_config.sh"           "Configuring Odoo"                          0
 run_step "install/07_systemd_service.sh"       "Creating systemd service"                  0
 run_step "install/08_clone_oca_addons.sh"      "Cloning OCA addons → /opt/odoo/oca/"       1
-run_step "install/08_clone_custom_addons.sh"   "Cloning custom addons from Git"            1
+if [[ "${INSTALL_CUSTOM_ADDONS,,}" == "s" || "${INSTALL_CUSTOM_ADDONS,,}" == "y" ]]; then
+  run_step "install/08_clone_custom_addons.sh"   "Cloning custom addons from Git"            1
+else
+  echo
+  echo "⏭️  Custom addons skipped (INSTALL_CUSTOM_ADDONS=${INSTALL_CUSTOM_ADDONS})."
+fi
 run_step "install/09_init_database.sh"          "Initializing database"                     0
 run_step "install/10_ufw_firewall.sh"          "Configuring firewall"                      1
 run_step "post/00_health_check.sh"             "Post install - health check"               0

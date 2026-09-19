@@ -30,7 +30,7 @@ if [ ! -f "$ADDONS_FILE" ]; then
   exit 0
 fi
 
-export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no"
+export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
 
   while IFS= read -r repo_url || [ -n "$repo_url" ]; do
     # Skip comments and empty lines
