@@ -5,11 +5,11 @@ Create default payment terms for Panama (Términos de pago).
 - Creates any term from PAYMENT_TERMS that does not exist.
 - Removes any payment term that is NOT in PAYMENT_TERMS (only terms in the list are kept).
 
-Default terms (in order): Efectivo(contado), Crédito, Crédito a 30/60/90 días, Crédito Otro,
+Default terms (in order): Efectivo(contado), Crédito, Crédito a 30/45/60/90 días, Crédito Otro,
   Tarjeta Crédito/Débito/Fidelización, Vale, Tarjeta de Regalo, Transf./Depósito a cta. Bancaria,
   Cheque, Punto de Pago, otro.
 
-Due dates: balance due after N days (0 = immediate). Credit terms use 30/60/90 days.
+Due dates: balance due after N days (0 = immediate). Credit terms use 30/45/60/90 days.
 Run after account module is installed. Uses ODOO_CONF, DB_NAME, ODOO_HOME.
 """
 from __future__ import annotations
@@ -53,6 +53,7 @@ except (AttributeError, ImportError):
 PAYMENT_TERMS = [
     ("Efectivo(Contado)", 0),
     ("Crédito a 30 días", 30),
+    ("Crédito a 45 días", 45),
     ("Crédito a 60 días", 60),
     ("Crédito a 90 días", 90),
     ("Crédito Otro", 0),
