@@ -74,7 +74,8 @@ case "${ODOO_VERSION}" in
     echo "  → Odoo ${ODOO_VERSION}: instalando dependencias modernas..."
     sudo -u odoo "${VENV_PY}" -m pip install \
       "num2words" \
-      "freezegun"
+      "freezegun" \
+      "rlPyCairo"
     ;;
 esac
 
